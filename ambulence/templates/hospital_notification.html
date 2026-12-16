@@ -1,0 +1,91 @@
+```html
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Hospital Emergency Notification</title>
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+
+<div class="header">
+    <h1>🚑 Hospital Emergency Notification</h1>
+    <p>Smart Ambulance Network</p>
+</div>
+
+<div class="container">
+    <div class="card">
+
+        <div class="success">
+            <h2>✓ Emergency Notification Generated</h2>
+            <p>Hospital notification is ready for forwarding.</p>
+        </div>
+
+        <h2>Emergency Details</h2>
+
+        <p><strong>Emergency ID:</strong> {{ patient.emergency_id }}</p>
+        <p><strong>Patient Name:</strong> {{ patient.patient_name }}</p>
+        <p><strong>Ambulance ID:</strong> {{ patient.ambulance_id }}</p>
+        <p><strong>Symptoms:</strong> {{ patient.symptoms }}</p>
+        <p><strong>Destination Hospital:</strong> {{ patient.destination_hospital }}</p>
+
+        <hr>
+
+        <h2>Estimated Arrival Time</h2>
+
+        <form method="POST">
+            <label>Estimated time (minutes)</label>
+            <input type="number"
+                   name="eta_minutes"
+                   min="1"
+                   max="180"
+                   value="{{ eta_minutes }}"
+                   required>
+
+            <button type="submit">
+                Update Hospital Notification
+            </button>
+        </form>
+
+        <hr>
+
+        <h2>Message to Hospital</h2>
+
+        <div class="card">
+            <p><strong>EMERGENCY AMBULANCE ALERT</strong></p>
+
+            <p>An emergency ambulance is on the way.</p>
+
+            <p>Patient: {{ patient.patient_name }}</p>
+            <p>Emergency ID: {{ patient.emergency_id }}</p>
+            <p>Ambulance: {{ patient.ambulance_id }}</p>
+            <p>Condition: {{ patient.symptoms }}</p>
+            <p>Destination: {{ patient.destination_hospital }}</p>
+
+            <h3>Estimated Arrival: {{ eta_minutes }} minutes</h3>
+
+            <p>Please prepare the emergency receiving team.</p>
+        </div>
+
+        <button type="button"
+                onclick="window.print()">
+            Print Hospital Notification
+        </button>
+
+        <a class="button"
+           href="/patient-arrival/{{ patient.emergency_id }}">
+            Patient Arrived Confirmation →
+        </a>
+
+        <br><br>
+
+        <a href="/">
+            ← Back to Dashboard
+        </a>
+
+    </div>
+</div>
+
+</body>
+</html>
+```

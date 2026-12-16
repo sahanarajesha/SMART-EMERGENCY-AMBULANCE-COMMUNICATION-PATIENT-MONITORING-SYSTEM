@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Emergency Response Command Centre</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+
+<header class="header">
+    <div class="top-line">
+        <div>
+            <div class="system-label">● EMERGENCY RESPONSE NETWORK</div>
+            <h1>🚑 Smart Emergency Ambulance System</h1>
+            <p>Intelligent Patient Care • Emergency Coordination • Faster Response</p>
+        </div>
+        <div class="system-status">
+            <span class="status-dot"></span> SYSTEM ONLINE
+        </div>
+    </div>
+</header>
+
+<main class="container">
+
+    <section class="welcome-panel">
+        <div>
+            <p class="eyebrow">EMERGENCY OPERATIONS CENTRE</p>
+            <h2>Every Second Matters.</h2>
+            <p>Coordinate emergency patient information and support ambulance care from one place.</p>
+            <a href="{{ url_for('registration') }}" class="emergency-button">
+                + REGISTER NEW EMERGENCY
+            </a>
+        </div>
+        <div class="hero-icon">🚑</div>
+    </section>
+
+    <section class="section-heading">
+        <div>
+            <h2>Emergency Control Panel</h2>
+            <p>Access your emergency response modules</p>
+        </div>
+        <span class="live-label">● READY</span>
+    </section>
+
+    <section class="dashboard-grid">
+
+        <a href="{{ url_for('registration') }}" class="dashboard-card">
+            <div class="card-icon red">🚨</div>
+            <h3>Emergency Registration</h3>
+            <p>Register patient details, symptoms, medical history and emergency information.</p>
+            <span class="card-link">Open Registration →</span>
+        </a>
+
+        <div class="dashboard-card">
+            <div class="card-icon blue">🪪</div>
+            <h3>Patient Digital Passport</h3>
+            <p>View a patient's registered emergency information and medical details.</p>
+            <span class="card-link">Available after registration</span>
+        </div>
+        <!-- ADD PATIENT MONITORING HERE -->
+        <a href="{{ url_for('patient_monitoring') }}" class="dashboard-card">
+        <div class="card-icon blue">📹</div>
+        <h3>Patient Monitoring</h3>
+        <p>Monitor patient movements through a live camera and receive emergency warnings.</p>
+        <span class="card-link">Open Patient Monitoring →</span>
+        </a>
+
+        <a href="{{ url_for('patient_history') }}" class="dashboard-card">
+            <div class="card-icon blue">📋</div>
+            <h3>Patient Registration History</h3>
+            <p>View all registered patients, their emergency IDs, symptoms and registration details.</p>
+            <span class="card-link">View Patient History →</span>
+        </a>
+
+        <div class="dashboard-card">
+            <div class="card-icon orange">🩺</div>
+            <h3>Condition-Based Guidance</h3>
+            <p>View condition-specific first-aid guidance while travelling to hospital.</p>
+            <span class="card-link">Open through patient record</span>
+        </div>
+
+    </section>
+
+    <section class="info-panel">
+        <div class="info-icon">⚕️</div>
+        <div>
+            <h3>Emergency Care Reminder</h3>
+            <p>This system supports emergency coordination. It does not replace professional medical advice or emergency services. Follow trained medical personnel and local emergency protocols.</p>
+        </div>
+    </section>
+
+</main>
+
+<footer class="footer">
+    SMART EMERGENCY AMBULANCE SYSTEM | Intelligent Emergency Care
+</footer>
+
+</body>
+</html>

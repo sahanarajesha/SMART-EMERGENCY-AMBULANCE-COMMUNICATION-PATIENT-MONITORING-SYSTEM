@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Patient Emergency Passport</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+
+<body>
+
+    <div class="container">
+
+        <div class="header">
+            <h1>🚑 Patient Emergency Passport</h1>
+            <p>Smart Emergency Ambulance Communication and Patient Care Network</p>
+        </div>
+
+        <div class="card">
+
+            <h2>👤 Patient Information</h2>
+
+            <div class="passport-item">
+                <b>Emergency ID:</b>
+                {{ patient['emergency_id'] }}
+            </div>
+
+            <div class="passport-item">
+                <b>Patient Name:</b>
+                {{ patient['patient_name'] }}
+            </div>
+
+            <div class="passport-item">
+                <b>Age:</b>
+                {{ patient['age'] }}
+            </div>
+
+            <div class="passport-item">
+                <b>Gender:</b>
+                {{ patient['gender'] }}
+            </div>
+
+            <div class="passport-item">
+                <b>Phone:</b>
+                {{ patient['phone'] }}
+            </div>
+
+            <div class="passport-item">
+                <b>Known Conditions:</b>
+                {{ patient['known_conditions'] }}
+            </div>
+
+            <div class="passport-item">
+                <b>Allergies:</b>
+                {{ patient['allergies'] }}
+            </div>
+
+            <div class="passport-item">
+                <b>Medications:</b>
+                {{ patient['medications'] }}
+            </div>
+
+            <div class="passport-item">
+                <b>Symptoms:</b>
+                {{ patient['symptoms'] }}
+            </div>
+
+            <div class="passport-item">
+                <b>Ambulance ID:</b>
+                {{ patient['ambulance_id'] }}
+            </div>
+
+            <div class="passport-item">
+                <b>Destination Hospital:</b>
+                {{ patient['destination_hospital'] }}
+            </div>
+
+        </div>
+
+        <div class="card">
+
+            <h2>⚡ Emergency Services</h2>
+
+            <a href="{{ url_for('patient_guidance', emergency_id=patient['emergency_id']) }}"
+               class="button">
+                🩺 Emergency First-Aid Guidance
+            </a>
+
+            <a class="button" href="/">
+                🏠 Home
+            </a>
+
+        </div>
+
+    </div>
+
+</body>
+</html>\

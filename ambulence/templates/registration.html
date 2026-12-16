@@ -1,0 +1,122 @@
+```html
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Emergency Patient Registration</title>
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+
+<div class="header">
+    <h1>🚑 Smart Ambulance Network</h1>
+    <p>Emergency Patient Registration and Care System</p>
+</div>
+
+<div class="container">
+    <div class="card">
+
+    {% if emergency_id %}
+
+        <div class="success">
+            <h2>✓ Patient Registered Successfully!</h2>
+            Your emergency patient record has been saved.
+        </div>
+
+        <h2>Emergency Patient ID</h2>
+        <h2>{{ emergency_id }}</h2>
+
+        <a class="button" href="/patient/{{ emergency_id }}">
+            View Patient Passport
+        </a>
+
+        <a class="button" href="/register">
+            Register Another Patient
+        </a>
+        <br><br>
+ 
+        <a class="button"
+        href="{{ hospital_notification_url }}">
+        🏥 View Hospital Emergency Notification
+        </a>
+
+    {% else %}
+
+        <h2>🩺 Patient Information</h2>
+        <p>Enter the available emergency patient details.</p>
+
+        <form method="POST">
+
+            <label>Patient Name</label>
+            <input name="patient_name" required>
+
+            <label>Age</label>
+            <input type="number" name="age"
+                   min="0" max="120" required>
+
+            <label>Gender</label>
+            <select name="gender">
+                <option>Not specified</option>
+                <option>Male</option>
+                <option>Female</option>
+                <option>Other</option>
+            </select>
+
+            <label>Contact Number</label>
+            <input name="phone">
+
+            <label>Known Medical Conditions</label>
+            <textarea name="known_conditions"
+                      placeholder="Example: Diabetes, heart condition"></textarea>
+
+            <label>Allergies</label>
+            <textarea name="allergies"></textarea>
+
+            <label>Current Medications</label>
+            <textarea name="medications"></textarea>
+
+            <label>Current Symptoms</label>
+            <textarea name="symptoms"></textarea>
+
+            <label>Ambulance ID</label>
+            <input name="ambulance_id"
+                   placeholder="Example: KA-09-AB-1234">
+
+            <label>Destination Hospital - Mysuru</label>
+            <select name="destination_hospital" required>
+                <option value="">Select Destination Hospital</option>
+                <option value="Apollo BGS Hospitals, Mysuru">
+                    Apollo BGS Hospitals, Mysuru
+                </option>
+                <option value="JSS Hospital, Mysuru">
+                    JSS Hospital, Mysuru
+                </option>
+                <option value="Narayana Multispeciality Hospital, Mysuru">
+                    Narayana Multispeciality Hospital, Mysuru
+                </option>
+                <option value="Manipal Hospital, Mysuru">
+                    Manipal Hospital, Mysuru
+                </option>
+                <option value="K R Hospital, Mysuru">
+                    K R Hospital, Mysuru
+                </option>
+            </select>
+
+            <button type="submit">
+                🚑 Register Emergency Patient
+            </button>
+
+        </form>
+
+    {% endif %}
+
+    </div>
+</div>
+
+<div class="footer">
+    Smart Emergency Ambulance Communication and Patient Care Network
+</div>
+
+</body>
+</html>
+```

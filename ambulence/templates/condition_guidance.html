@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Emergency First-Aid Guidance</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+
+<body>
+
+<div class="container">
+
+    <div class="header">
+        <h1>🚑 Emergency First-Aid Guidance</h1>
+        <p>Patient: {{ patient['patient_name'] }}</p>
+        <p>Emergency ID: {{ patient['emergency_id'] }}</p>
+    </div>
+
+    <div class="card">
+
+        <h2>🩺 Select Patient Condition</h2>
+
+        <form method="POST">
+
+            <select name="conditions" required>
+                <option value="">-- Select Condition --</option>
+
+                {% for condition in conditions %}
+                    <option value="{{ condition }}"
+                        {% if condition in selected_conditions %}selected{% endif %}>
+                        {{ condition }}
+                    </option>
+                {% endfor %}
+
+            </select>
+
+            <br><br>
+
+            <button type="submit">
+                Get Emergency Guidance
+            </button>
+
+        </form>
+
+    </div>
+
+
+    {% for item in guidance_results %}
+
+    <div class="card">
+
+        <h2>🚨 Patient Condition: {{ item.condition }}</h2>
+
+        <h3>🩹 First-Aid Steps</h3>
+
+        {% if item.guidance is mapping %}
+
+            <ol>
+                {% for step in item.guidance.steps %}
+                    <li style="margin:12px 0;">
+                        {{ step }}
+                    </li>
+                {% endfor %}
+            </ol>
+
+        {% elif item.guidance is iterable and item.guidance is not string %}
+
+            <ol>
+                {% for step in item.guidance %}
+                    <li style="margin:12px 0;">
+                        {{ step }}
+                    </li>
+                {% endfor %}
+            </ol>
+
+        {% else %}
+
+            <p>{{ item.guidance }}</p>
+
+        {% endif %}
+
+    </div>
+
+    {% endfor %}
+
+
+    <a href="{{ url_for('patient_details',
+                        emergency_id=patient['emergency_id']) }}">
+        ← Back to Patient Passport
+    </a>
+
+</div>
+
+</body>
+</html>

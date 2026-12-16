@@ -1,0 +1,41 @@
+```html
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Patient Arrival Confirmation</title>
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+
+<div class="header">
+    <h1>🏥 Patient Arrival Confirmation</h1>
+    <p>Smart Ambulance Network</p>
+</div>
+
+<div class="container">
+    <div class="card">
+
+        <h2>Confirm Patient Arrival</h2>
+
+        <p>Patient: {{ patient.patient_name }}</p>
+        <p>Emergency ID: {{ patient.emergency_id }}</p>
+        <p>Ambulance ID: {{ patient.ambulance_id }}</p>
+        <p>Hospital: {{ patient.destination_hospital }}</p>
+
+        <form method="POST">
+            <button type="submit">
+                ✓ Confirm Patient Arrived
+            </button>
+        </form>
+
+        <a href="/">
+            ← Back to Dashboard
+        </a>
+
+    </div>
+</div>
+
+</body>
+</html>
+```

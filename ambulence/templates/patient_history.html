@@ -1,0 +1,251 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Patient Registration History</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+
+    <style>
+        body {
+            background: #061426;
+            color: white;
+        }
+
+        .history-container {
+            max-width: 1200px;
+            margin: 35px auto;
+            padding: 20px;
+        }
+
+        .history-header {
+            background: #0A2342;
+            padding: 25px;
+            border-radius: 14px;
+            margin-bottom: 25px;
+            border: 1px solid #245078;
+        }
+
+        .history-header h2 {
+            color: #7dd3fc;
+        }
+
+        .patient-count {
+            font-size: 36px;
+            font-weight: bold;
+            color: #38bdf8;
+        }
+
+        .patient-card {
+            background: #0A2342;
+            padding: 22px;
+            border-radius: 12px;
+            margin-bottom: 18px;
+            border: 1px solid #245078;
+        }
+
+        .patient-card h3 {
+            color: #7dd3fc;
+            margin-bottom: 18px;
+        }
+
+        .patient-info {
+            display: grid;
+            grid-template-columns:
+                repeat(auto-fit, minmax(220px, 1fr));
+            gap: 15px;
+        }
+
+        .patient-info div {
+            background: #102d4d;
+            padding: 12px;
+            border-radius: 8px;
+            overflow-wrap: anywhere;
+        }
+
+        .patient-info strong {
+            color: #93c5fd;
+        }
+
+        .view-button,
+        .back-button,
+        .register-button {
+            display: inline-block;
+            padding: 11px 18px;
+            border-radius: 7px;
+            text-decoration: none;
+            color: white;
+            margin-top: 18px;
+        }
+
+        .view-button {
+            background: #2563eb;
+        }
+
+        .back-button {
+            background: #334155;
+            margin-bottom: 20px;
+        }
+
+        .register-button {
+            background: #2563eb;
+        }
+
+        .empty-message {
+            background: #0A2342;
+            padding: 35px;
+            border-radius: 12px;
+            text-align: center;
+        }
+
+        .view-button:hover,
+        .back-button:hover,
+        .register-button:hover {
+            opacity: 0.85;
+        }
+    </style>
+</head>
+
+<body>
+
+<header class="header">
+    <div class="top-line">
+        <div>
+            <div class="system-label">
+                ● EMERGENCY RESPONSE NETWORK
+            </div>
+
+            <h1>📋 Patient Registration History</h1>
+
+            <p>All registered emergency patient records</p>
+        </div>
+    </div>
+</header>
+
+<main class="history-container">
+
+    <a href="{{ url_for('home') }}" class="back-button">
+        ← Back to Dashboard
+    </a>
+
+    <section class="history-header">
+
+        <h2>Registered Patient Records</h2>
+
+        <p>Total Registered Patients</p>
+
+        <div class="patient-count">
+            {{ total_patients }}
+        </div>
+
+    </section>
+
+    {% if patients %}
+
+        {% for patient in patients %}
+
+            <section class="patient-card">
+
+                <h3>🚑 {{ patient['patient_name'] }}</h3>
+
+                <div class="patient-info">
+
+                    <div>
+                        <strong>Emergency ID</strong>
+                        <p>{{ patient['emergency_id'] }}</p>
+                    </div>
+
+                    <div>
+                        <strong>Age</strong>
+                        <p>{{ patient['age'] }}</p>
+                    </div>
+
+                    <div>
+                        <strong>Gender</strong>
+                        <p>{{ patient['gender'] }}</p>
+                    </div>
+
+                    <div>
+                        <strong>Phone</strong>
+                        <p>{{ patient['phone'] }}</p>
+                    </div>
+
+                    <div>
+                        <strong>Symptoms</strong>
+                        <p>{{ patient['symptoms'] or 'Not provided' }}</p>
+                    </div>
+
+                    <div>
+                        <strong>Known Conditions</strong>
+                        <p>{{ patient['known_conditions'] or 'Not provided' }}</p>
+                    </div>
+
+                    <div>
+                        <strong>Allergies</strong>
+                        <p>{{ patient['allergies'] or 'Not provided' }}</p>
+                    </div>
+
+                    <div>
+                        <strong>Medications</strong>
+                        <p>{{ patient['medications'] or 'Not provided' }}</p>
+                    </div>
+
+                    <div>
+                        <strong>Ambulance ID</strong>
+                        <p>{{ patient['ambulance_id'] or 'Not provided' }}</p>
+                    </div>
+
+                    <div>
+                        <strong>Registration Date</strong>
+                        <p>{{ patient['created_at'] }}</p>
+                    </div>
+
+                    <div>
+                        <strong>Destination Hospital</strong>
+                        <p>{{ patient['destination_hospital'] or 'Not provided' }}</p>
+                    </div>
+
+                </div>
+
+                <a
+                    href="{{ url_for('patient_details', emergency_id=patient['emergency_id']) }}"
+                    class="view-button">
+                    View Patient Digital Passport →
+                </a>
+
+            </section>
+
+        {% endfor %}
+
+    {% else %}
+
+        <section class="empty-message">
+
+            <h2>No Patient Records Found</h2>
+
+            <p>
+                Register a new emergency patient to see the
+                patient history here.
+            </p>
+
+            <a href="{{ url_for('registration') }}"
+               class="register-button">
+                + Register New Patient
+            </a>
+
+        </section>
+
+    {% endif %}
+
+</main>
+
+<footer class="footer">
+    SMART EMERGENCY AMBULANCE SYSTEM
+</footer>
+
+</body>
+</html>
